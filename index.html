@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awin's Photobooth</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="container">
+
+    <!-- STEP 0: Start -->
+    <section id="screenStart" class="screen start active">
+      <div class="start-card card">
+        <h1>Photobooth</h1>
+        <p class="muted">Press start, then choose your layout to begin your photo session.</p>
+        <div class="start-cta">
+          <button id="btnStart" class="btn primary lg">Start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: Choose layout -->
+    <section id="screenLayouts" class="screen layouts">
+      <div class="section-head center">
+        <h1>Choose your layout</h1>
+        <p class="muted">Select a layout for your photo session. You can choose from different styles and poses.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card layout-card" data-id="A" data-photos="4">
+          <div class="thumb-strip a">
+            <div class="fake-photo"></div><div class="fake-photo"></div>
+            <div class="fake-photo"></div><div class="fake-photo"></div>
+          </div>
+          <div class="layout-meta"><div class="layout-title">Layout A</div><div class="layout-sub">4 Pose</div></div>
+        </div>
+
+        <div class="card layout-card" data-id="B" data-photos="3">
+          <div class="thumb-strip b">
+            <div class="fake-photo"></div><div class="fake-photo"></div><div class="fake-photo"></div>
+          </div>
+          <div class="layout-meta"><div class="layout-title">Layout B</div><div class="layout-sub">3 Pose</div></div>
+        </div>
+
+        <div class="card layout-card" data-id="C" data-photos="2">
+          <div class="thumb-strip c"><div class="fake-photo"></div><div class="fake-photo"></div></div>
+          <div class="layout-meta"><div class="layout-title">Layout C</div><div class="layout-sub">2 Pose</div></div>
+        </div>
+
+        <div class="card layout-card" data-id="D" data-photos="6">
+          <div class="thumb-strip d">
+            <div class="fake-photo"></div><div class="fake-photo"></div>
+            <div class="fake-photo"></div><div class="fake-photo"></div>
+            <div class="fake-photo"></div><div class="fake-photo"></div>
+          </div>
+          <div class="layout-meta"><div class="layout-title">Layout D</div><div class="layout-sub">6 Pose</div></div>
+        </div>
+      </div>
+
+      <div class="footer-cta">
+        <button id="btnContinueToCamera" class="btn primary" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Capture -->
+    <section id="screenCapture" class="screen capture">
+      <div class="section-head center">
+        <div id="selBadge" class="badge">Selected layout: —</div>
+      </div>
+
+      <div class="cap-grid">
+        <div class="card panel">
+          <div class="stage" id="stage">
+            <video id="video" playsinline autoplay muted></video>
+            <canvas id="liveCanvas"></canvas>
+
+            <!-- countdown + effects -->
+            <div id="countdown" class="countdown">3</div>
+            <div class="scanline"></div>
+
+            <!-- NEW: exact crop preview (square) -->
+            <div id="safeFrame" class="safe-frame" aria-hidden="true"></div>
+          </div>
+
+          <div class="controls">
+            <span class="muted-sm">Select Countdown Time:</span>
+            <select id="selCountdown">
+              <option value="2">2s</option>
+              <option value="3" selected>3s</option>
+              <option value="5">5s</option>
+            </select>
+          </div>
+
+          <div class="controls mt-10">
+            <button id="btnStartCapture" class="btn primary">Start Capture</button>
+            <button id="btnBackLayouts" class="btn ghost">Back</button>
+          </div>
+        </div>
+
+        <div class="card side">
+          <div class="side-head">
+            <div class="side-title">Shots</div>
+            <div id="shotCounter" class="side-count">0/0</div>
+          </div>
+          <div id="shotPlaceholders" class="shot-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Preview -->
+    <section id="screenPreview" class="screen preview">
+      <div class="section-head center small-gap">
+        <h2>Photo Strip Preview</h2>
+        <p class="muted" id="previewMeta">Layout: —</p>
+      </div>
+
+      <div class="grid preview-grid">
+        <div class="card stripWrap">
+          <img id="finalImg" class="final" alt="Photo strip preview" />
+        </div>
+
+        <div class="card toolbox">
+          <h3>Customize your photo strip</h3>
+
+          <p class="muted">Frame colour</p>
+          <div class="palette" id="palette"></div>
+          <div class="row">
+            <span class="muted-sm">Custom:</span>
+            <input id="customColor" type="color" class="color-input" />
+          </div>
+
+          <div class="spacer-10"></div>
+          <p class="muted">Frame background</p>
+          <div class="bgs" id="bgChooser"></div>
+
+          <div class="actions">
+            <button id="btnGoFinish" class="btn primary xl">➡️ Continue</button>
+            <button id="btnRetake"  class="btn ghost">📸 Take New Photos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Finish -->
+    <section id="screenFinish" class="screen finish">
+      <div class="section-head center small-gap">
+        <h2>All set!</h2>
+        <p class="muted">Choose how to get your photo strip.</p>
+      </div>
+
+      <div class="grid finish-grid">
+        <div class="card stripWrap">
+          <img id="finalImg2" class="final" alt="Final photo strip" />
+        </div>
+
+        <div class="card toolbox">
+          <div class="big-actions">
+            <button id="btnPrint" class="btn primary xl">🖨️ Print</button>
+            <button id="btnQR" class="btn ok xl">📱 Scan QR to download</button>
+            <button id="btnBackToPreview" class="btn ghost">⬅️ Back</button>
+          </div>
+
+          <div id="qrBox" class="qrbox hidden">
+            <img id="qrImg" alt="QR code" width="240" height="240" />
+          </div>
+
+          <hr class="sep">
+          <div class="end-actions">
+            <button id="btnDone" class="btn ghost">✅ Done</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide-out Fullscreen Tray (top-right) -->
+<div id="fsTray" class="fs-tray" aria-hidden="false">
+  <div class="fs-grab" title="Swipe left to open"></div>
+  <button id="btnFsToggle" class="btn primary fs-btn" type="button">⤢ Fullscreen</button>
+</div>
+
+  </div>
+</body>
+</html>

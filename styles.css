@@ -1,0 +1,369 @@
+:root{
+  --ink:#1e293b;
+  --muted:#657089;
+  --brand:#1f4bed;           /* primary (indigo/blue) */
+  --ok:#10b981;              /* green */
+  --bg1:#eef2f7;             /* neutral casual */
+  --bg2:#dfe7f2;
+  --card:#ffffff;
+  --ring:#e4e7ef;
+  --vpad: clamp(10px, 3.5svh, 28px);
+}
+
+/* reset */
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1000px 700px at 20% 10%, var(--bg1), transparent 70%),
+    radial-gradient(900px 700px at 90% 20%, #eaf0ff, transparent 70%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+/* layout container */
+.container{
+  max-width:1100px; margin:0 auto;
+  padding-inline: clamp(12px, 4vw, 24px);
+  padding-block: var(--vpad);
+  min-height: 100svh;
+  display:grid; align-content:center; gap: clamp(8px, 2svh, 16px);
+}
+
+/* type */
+h1{ margin:0 0 8px; font-weight:900; letter-spacing:.2px; font-size: clamp(22px, 4.2vw, 34px) }
+h2{ margin:0 0 8px; font-weight:900; letter-spacing:.2px; font-size: clamp(18px, 3.4vw, 26px) }
+h3{ margin:0 0 8px; font-weight:800; letter-spacing:.2px; font-size: clamp(16px, 2.8vw, 20px) }
+p.muted{ color:var(--muted); margin:0 0 14px; font-size: clamp(13px, 2.4vw, 15px) }
+.center{ text-align:center }
+.section-head{ margin-bottom: clamp(8px, 1.6svh, 14px) }
+.section-head.small-gap{ margin-bottom: clamp(6px, 1.2svh, 10px) }
+
+/* screens */
+.screen{ display:none }
+.screen.active{ display:grid; gap: clamp(8px, 1.8svh, 16px) }
+
+/* card */
+.card{
+  background:var(--card);
+  border:1px solid var(--ring);
+  border-radius:16px;
+  box-shadow:0 14px 40px rgba(0,0,0,.05);
+}
+
+/* buttons */
+.btn{
+  appearance:none; border:none; cursor:pointer; font-weight:800;
+  font-size: clamp(13px, 1.8vw, 14px);
+  padding: clamp(9px, 1.2svh, 11px) clamp(14px, 2.8vw, 16px);
+  border-radius:999px; background:#e8f0fb; color:#173a68;
+  transition:.15s transform, .15s box-shadow, .2s background, .2s filter;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 20px rgba(31,75,237,.18) }
+.btn.primary{ background:var(--brand); color:#fff; box-shadow:0 0 0 rgba(31,75,237,0); animation: brandPulse 3.2s ease-in-out infinite }
+.btn.ok{ background:var(--ok); color:#fff; box-shadow:0 0 0 rgba(16,185,129,0); animation: okPulse 3.6s ease-in-out infinite }
+.btn.ghost{ background:transparent; border:1px solid var(--ring) }
+.btn.lg{ padding: clamp(12px, 1.6svh, 14px) clamp(18px, 3.6vw, 22px); font-size: clamp(14px, 2.2vw, 16px) }
+.btn.xl{ padding: clamp(14px, 1.8svh, 18px) clamp(22px, 4vw, 28px); font-size: clamp(15px, 2.4vw, 18px) }
+
+@keyframes brandPulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(31,75,237,.45) }
+  50%{ box-shadow:0 0 18px 6px rgba(31,75,237,.25) }
+}
+@keyframes okPulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(16,185,129,.40) }
+  50%{ box-shadow:0 0 16px 6px rgba(16,185,129,.22) }
+}
+
+/* ===========================
+   STEP 0 – START (hero look)
+   =========================== */
+.start .start-card{
+  width:min(640px, 94vw);
+  margin:0 auto;
+  padding: clamp(18px, 2.4svh, 28px);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.start .start-card > *{ position:relative; z-index:1 }
+
+.start .start-card h1{
+  background: linear-gradient(90deg, #0ea5e9, #3b82f6 45%, #1d4ed8);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 0 rgba(255,255,255,.25);
+}
+
+.start .start-card::before{
+  content:"";
+  position:absolute;
+  width:160%;
+  height:160%;
+  left:-30%;
+  top:-40%;
+  background:
+    radial-gradient(240px 240px at 20% 30%, rgba(31,75,237,.12), transparent 60%),
+    radial-gradient(280px 280px at 85% 25%, rgba(16,185,129,.10), transparent 62%),
+    radial-gradient(220px 220px at 70% 85%, rgba(3,105,161,.10), transparent 62%);
+  transform: rotate(0deg);
+  animation: floatBg 18s linear infinite;
+  pointer-events:none;
+  z-index:0;
+}
+
+.start .start-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity:.7;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes floatBg{ to{ transform: rotate(360deg) } }
+
+.start .start-cta{ display:flex; justify-content:center; margin-top: clamp(10px, 1.6svh, 14px) }
+
+/* badge used elsewhere too */
+.badge{
+  display:inline-block; background:#e7f5ff; color:#0b4c7a; padding:6px 10px;
+  border-radius:999px; font-weight:700; margin:0 auto; border:1px solid #cae4ff;
+}
+
+/* ===========================
+   STEP 1 – LAYOUTS
+   =========================== */
+.layouts .grid{
+  display:grid; gap: clamp(10px, 1.8svh, 18px);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.layout-card{
+  padding: clamp(10px, 1.4svh, 14px); cursor:pointer;
+  transition:.15s transform,.15s box-shadow,.15s border-color;
+  position:relative; overflow:hidden; isolation:isolate;
+}
+.layout-card:hover{ transform: translateY(-2px) scale(1.01) }
+.layout-card.active{ box-shadow:0 14px 40px rgba(0,0,0,.12); border-color:#a7b7ff }
+.layout-card::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.35) 30%, transparent 60%);
+  transform: translateX(-100%);
+  animation: shimmer 3.2s ease-in-out infinite;
+  opacity:.25;
+}
+@keyframes shimmer{ 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+
+.thumb-strip{ border-radius:12px; background:#eef1ff; padding: clamp(8px, 1.2svh, 10px); display:grid; gap: clamp(6px, 1svh, 8px); min-height: 160px; }
+.thumb-strip.a{ grid-template-rows: repeat(4, 1fr) }
+.thumb-strip.b{ grid-template-rows: repeat(3, 1fr) }
+.thumb-strip.c{ grid-template-rows: repeat(2, 1fr) }
+.thumb-strip.d{ grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr) }
+.fake-photo{ background:#dbe3ff; border-radius:8px; box-shadow: inset 0 0 0 1px #c7cffb }
+.layout-meta{ margin-top:8px }
+.layout-title{ font-weight:800 }
+.layout-sub{ color:var(--muted); font-size:12px }
+.footer-cta{ display:flex; justify-content:center; margin-top: clamp(10px, 2svh, 16px) }
+
+/* ===========================
+   STEP 2 – CAPTURE
+   =========================== */
+.cap-grid{
+  display:grid; gap: clamp(10px, 2svh, 18px);
+  grid-template-columns: 1.6fr 1fr; align-items: start;
+}
+@media (max-width: 860px){ .cap-grid{ grid-template-columns: 1fr } }
+.capture .panel{ padding: clamp(12px, 1.6svh, 16px) }
+
+.stage{
+  position:relative; width:100%; height: clamp(220px, 46svh, 520px); aspect-ratio: 4 / 3;
+  overflow:hidden; border-radius:14px; background:#000;
+  box-shadow: 0 12px 36px rgba(0,0,0,.18), 0 0 0 1px var(--ring);
+}
+video, #liveCanvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+#liveCanvas{ opacity:0; pointer-events:none }
+
+/* scanner line effect */
+.scanline{
+  position:absolute; inset:0; background:linear-gradient(180deg, transparent 0%, rgba(255,255,255,.08) 50%, transparent 100%);
+  transform: translateY(-100%);
+  animation: scan 4.2s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes scan{
+  0%{ transform:translateY(-100%) }
+  60%{ transform:translateY(100%) }
+  100%{ transform:translateY(100%) }
+}
+
+.countdown{
+  position:absolute; top:10px; left:50%; transform: translateX(-50%) scale(.9);
+  background: rgba(0,0,0,.55); color:#fff; font-weight:900; padding: 4px 14px;
+  border-radius:999px; font-size: clamp(20px, 4vw, 28px); opacity:0; pointer-events:none;
+  transition:.15s opacity, .15s transform; z-index:3;
+}
+.countdown.show{ opacity:1; transform: translateX(-50%) scale(1) }
+
+.controls{ display:flex; gap:12px; align-items:center; justify-content:center; margin-top: clamp(8px, 1.4svh, 12px) }
+.muted-sm{ color:var(--muted); font-size:13px }
+select{ padding:8px 10px; border-radius:999px; border:1px solid var(--ring); background:#fff }
+
+/* shots */
+.side{ padding: clamp(12px, 1.6svh, 16px); display:flex; flex-direction:column }
+.side-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px }
+.side-title{ font-weight:800 }
+.side-count{ color:var(--muted); font-weight:700 }
+.shot-grid{ display:grid; gap:10px; grid-template-columns: repeat(2, 1fr) }
+.shot{
+  
+  background:#f7f8ff;
+  border:1px dashed #cfd7f2;
+  border-radius:12px;
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+    height: auto;           /* override the earlier clamp height */
+  aspect-ratio: 1 / 1;
+}
+/* 🔧 IMPORTANT: show the whole captured square (no crop) */
+.shot img{
+  width:100%;
+  height:100%;
+    /* cover = full square capture */
+  display:block;
+  border-radius:12px;
+  background:#000;
+  object-fit: contain;
+}
+
+
+.shot img:hover{ transform: scale(1.02) }
+.slot-num{
+  position:absolute; top:8px; right:10px;
+  background:rgba(0,0,0,.08); color:#333; font-weight:800; font-size:12px;
+  padding:3px 7px; border-radius:999px;
+}
+
+
+/* ===========================
+   STEP 3 – PREVIEW
+   =========================== */
+.preview .grid{ display:grid; gap: clamp(10px, 1.8svh, 18px); grid-template-columns: 1fr }
+@media (min-width: 980px){ .preview .grid.preview-grid{ grid-template-columns: min(420px, 40vw) 1fr; align-items:start } }
+.stripWrap{ padding: clamp(10px, 1.6svh, 16px); display:flex; align-items:center; justify-content:center }
+.final{ width:auto; max-width:100%; height:auto; max-height: 62svh; border-radius:12px; border:1px solid var(--ring) }
+.toolbox{ padding: clamp(12px, 1.6svh, 16px) }
+
+/* palette + backgrounds */
+.palette{ display:grid; grid-template-columns: repeat(2, minmax(150px,1fr)); gap:10px }
+@media (min-width: 680px){ .palette{ grid-template-columns: repeat(3, minmax(150px,1fr)) } }
+.swatch{ padding:10px 14px; border:1px solid var(--ring); border-radius:999px; background:#fff; font-weight:800; cursor:pointer; transition:.15s transform }
+.swatch:hover{ transform: translateY(-1px) }
+.swatch.active{ outline:3px solid #9ec2ff }
+.row{ display:flex; gap:10px; align-items:center; margin-top:8px }
+.color-input{ width:40px; height:28px; border:none; background:transparent; padding:0 }
+.actions{ margin-top:12px; display:flex; gap:10px; flex-wrap:wrap }
+
+.spacer-10{ height:10px }
+
+/* background picker */
+.bgs{ display:grid; grid-template-columns: repeat(2, minmax(140px,1fr)); gap:10px }
+.bgbtn{ position:relative; display:block; height:72px; border-radius:12px; overflow:hidden; border:1px solid var(--ring); background-size:cover; background-position:center; cursor:pointer }
+.bgbtn::after{ content: attr(data-label); position:absolute; left:8px; bottom:8px; font-weight:800; font-size:12px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.6) }
+.bgbtn.none{ background:#f6f6fb; display:flex; align-items:center; justify-content:center; font-weight:800; color:#5b6270 }
+.bgbtn.active{ outline:3px solid #9ec2ff }
+
+/* ===========================
+   STEP 4 – FINISH
+   =========================== */
+.finish-grid{ display:grid; gap: clamp(10px, 1.8svh, 18px); grid-template-columns: 1fr }
+@media (min-width: 980px){ .finish-grid{ grid-template-columns: min(420px, 40vw) 1fr; align-items:start } }
+.big-actions{ display:grid; gap:10px; grid-template-columns: 1fr }
+.qrbox{ margin-top:10px; padding:14px; border:1px dashed var(--ring); border-radius:12px; display:grid; place-items:center; gap:8px; background:#fbfcff }
+.hidden{ display:none }
+
+.sep{ height:1px; border:none; background:var(--ring); margin:12px 0 }
+.end-actions{
+  display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+}
+
+/* make extra sure the video is not mirrored */
+.stage video { transform: scaleX(1) !important; }
+
+/* centered square “safe frame” that defines the capture area */
+.safe-frame{
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80%; aspect-ratio: 1 / 1;
+  width: auto;
+
+  border: 3px solid rgba(255,255,255,0.95);
+  box-shadow: 0 0 0 9999px rgba(0,0,0,.35);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+/* ===== Fullscreen slide-out tray ===== */
+.fs-tray{
+  position: fixed;
+  top: clamp(8px, 2svh, 16px);
+  right: -160px;                  /* nakatago by default */
+  width: 200px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 6px;
+  background: var(--card);
+  border: 1px solid var(--ring);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+  z-index: 9999;
+  transition: transform .25s ease, right .25s ease, opacity .2s ease;
+  opacity: .98;
+}
+
+/* maliit na handle na kita sa edge */
+.fs-grab{
+  width: 16px;
+  height: 36px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #cbd5e1, #cbd5e1 2px,
+    #e2e8f0 2px, #e2e8f0 4px
+  );
+  box-shadow: inset 0 0 0 1px #cbd5e1;
+  cursor: ew-resize;
+}
+
+/* button sa tray */
+.fs-btn{
+  margin-left: 2px;
+  white-space: nowrap;
+  padding: 8px 12px;
+  font-weight: 800;
+}
+
+/* kapag naka-open ang tray */
+.fs-tray.open{ right: 10px; }
+
+/* hover open (desktop) */
+@media (hover:hover){
+  .fs-tray:hover{ right: 10px; }
+}
+
+/* maliit sa phone */
+@media (max-width: 540px){
+  .fs-tray{ width: 170px; }
+}
